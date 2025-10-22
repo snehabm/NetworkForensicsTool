@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.1.1 (Python 3.12.6 on win32)" generated="2025-02-06T13:01:19.494576" rpa="false" schemaversion="5">
+<suite id="s1" name="NetworkForensicsToolTests" source="C:\Users\dasri\Desktop\NetworkForensicsTool\tests\NetworkForensicsToolTests.robot">
+<test id="s1-t1" name="Application Should Run Successfully" line="13">
+<kw name="Run Process" owner="Process">
+<msg time="2025-02-06T13:01:19.526674" level="INFO">Starting process:
+../build/Debug/NetworkForensicsTool.exe</msg>
+<msg time="2025-02-06T13:01:19.543714" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-02-06T13:01:39.730455" level="INFO">Process completed.</msg>
+<msg time="2025-02-06T13:01:39.731463" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${EXECUTABLE}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-02-06T13:01:19.526674" elapsed="20.204789"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2025-02-06T13:01:39.738397" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-02-06T13:01:39.736724" elapsed="0.001673"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${result.stdout}</arg>
+<arg>Error</arg>
+<doc>Fails if ``container`` contains ``item`` one or more times.</doc>
+<status status="PASS" start="2025-02-06T13:01:39.739407" elapsed="0.000000"/>
+</kw>
+<doc>Test if the server application runs without errors.</doc>
+<status status="PASS" start="2025-02-06T13:01:19.525164" elapsed="20.215243"/>
+</test>
+<test id="s1-t2" name="Should Detect Malicious Packets" line="20">
+<kw name="Run Process" owner="Process">
+<msg time="2025-02-06T13:01:39.741407" level="INFO">Starting process:
+../build/Debug/NetworkForensicsTool.exe</msg>
+<msg time="2025-02-06T13:01:39.785885" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-02-06T13:01:59.990075" level="INFO">Process completed.</msg>
+<msg time="2025-02-06T13:01:59.990075" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${EXECUTABLE}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-02-06T13:01:39.741407" elapsed="20.248668"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-02-06T13:01:59.990075" level="INFO">${output} = Received Packet: Connection 67: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:01:39 2025
+Received Packet: Connection 0: normal packet data | Size: 32 bytes | Timestamp: Thu Feb  6 13:...</msg>
+<var>${output}</var>
+<arg>${result.stdout}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-02-06T13:01:59.990075" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-02-06T13:01:59.990075" level="INFO">${malicious_packets} = ['Malicious Packet Detected: Connection 45: malicious attack data | Size: 36 bytes | Timestamp: Thu Feb  6 13:01:44 2025', 'Malicious Packet Detected: Connection 42: malicious attack data | Size: 36 b...</msg>
+<var>${malicious_packets}</var>
+<arg>[line for line in '''${output}'''.splitlines() if 'Malicious Packet Detected' in line]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-02-06T13:01:59.990075" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${malicious_packets}</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-02-06T13:01:59.990075" elapsed="0.000000"/>
+</kw>
+<kw name="Log Many" owner="BuiltIn">
+<msg time="2025-02-06T13:01:59.990075" level="INFO">['Malicious Packet Detected: Connection 45: malicious attack data | Size: 36 bytes | Timestamp: Thu Feb  6 13:01:44 2025', 'Malicious Packet Detected: Connection 42: malicious attack data | Size: 36 bytes | Timestamp: Thu Feb  6 13:01:47 2025', 'Malicious Packet Detected: Connection 94: malicious attack data | Size: 36 bytes | Timestamp: Thu Feb  6 13:01:58 2025']</msg>
+<arg>${malicious_packets}</arg>
+<doc>Logs the given messages as separate entries using the INFO level.</doc>
+<status status="PASS" start="2025-02-06T13:01:59.990075" elapsed="0.000000"/>
+</kw>
+<doc>Check that malicious packets are correctly detected in the output.</doc>
+<status status="PASS" start="2025-02-06T13:01:39.741407" elapsed="20.248668"/>
+</test>
+<test id="s1-t3" name="Should Display Packet Info Correctly" line="29">
+<kw name="Run Process" owner="Process">
+<msg time="2025-02-06T13:01:59.999652" level="INFO">Starting process:
+../build/Debug/NetworkForensicsTool.exe</msg>
+<msg time="2025-02-06T13:02:00.025844" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-02-06T13:02:20.305627" level="INFO">Process completed.</msg>
+<msg time="2025-02-06T13:02:20.305627" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${EXECUTABLE}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-02-06T13:01:59.999652" elapsed="20.305975"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-02-06T13:02:20.313534" level="INFO">${output} = Received Packet: Connection 67: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:00 2025
+Received Packet: Connection 0: normal packet data | Size: 32 bytes | Timestamp: Thu Feb  6 13:...</msg>
+<var>${output}</var>
+<arg>${result.stdout}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.313534" elapsed="0.000000"/>
+</kw>
+<kw name="Split String" owner="String">
+<msg time="2025-02-06T13:02:20.316064" level="INFO">${lines} = ['Received Packet: Connection 67: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:00 2025', 'Received Packet: Connection 0: normal packet data | Size: 32 bytes | Timestamp: Thu Feb  ...</msg>
+<var>${lines}</var>
+<arg>${output}</arg>
+<arg>\n</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.316064" elapsed="0.000000"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.316064" elapsed="0.006526"/>
+</kw>
+<var name="${line}">Received Packet: Connection 67: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:00 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.316064" elapsed="0.006526"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.322590" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 0: normal packet data | Size: 32 bytes | Timestamp: Thu Feb  6 13:02:01 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.322590" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.322590" elapsed="0.002018"/>
+</kw>
+<var name="${line}">Received Packet: Connection 24: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:02 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.322590" elapsed="0.002018"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.324608" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 58: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:03 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.324608" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.324608" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 64: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:04 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.324608" elapsed="0.002020"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Malicious Packet Detected: Connection 45: malicious attack data | Size: 36 bytes | Timestamp: Thu Feb  6 13:02:05 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 27: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:06 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 91: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:07 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.002014"/>
+</kw>
+<var name="${line}">Malicious Packet Detected: Connection 42: malicious attack data | Size: 36 bytes | Timestamp: Thu Feb  6 13:02:08 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.326628" elapsed="0.002014"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.328642" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 36: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:09 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.328642" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 4: normal packet data | Size: 32 bytes | Timestamp: Thu Feb  6 13:02:10 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.328642" elapsed="0.001011"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 53: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:11 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 82: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:12 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 16: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:13 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.332819" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 95: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:14 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.329653" elapsed="0.003166"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.332819" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 26: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:15 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.332819" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.332819" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 38: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:16 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.332819" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.334836" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 12: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:17 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.332819" elapsed="0.002017"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.334836" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Received Packet: Connection 99: normal packet data | Size: 33 bytes | Timestamp: Thu Feb  6 13:02:18 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.334836" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${line}</arg>
+<arg>.*Packet.*Size: [0-9]+ bytes.*Timestamp:.*</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2025-02-06T13:02:20.334836" elapsed="0.000000"/>
+</kw>
+<var name="${line}">Malicious Packet Detected: Connection 94: malicious attack data | Size: 36 bytes | Timestamp: Thu Feb  6 13:02:19 2025</var>
+<status status="PASS" start="2025-02-06T13:02:20.334836" elapsed="0.000000"/>
+</iter>
+<var>${line}</var>
+<value>@{lines}</value>
+<status status="PASS" start="2025-02-06T13:02:20.316064" elapsed="0.018772"/>
+</for>
+<doc>Validate that packet details (size and timestamp) are present for each packet.</doc>
+<status status="PASS" start="2025-02-06T13:01:59.998144" elapsed="20.338710"/>
+</test>
+<status status="PASS" start="2025-02-06T13:01:19.495577" elapsed="60.841277"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="3" fail="0" skip="0" id="s1" name="NetworkForensicsToolTests">NetworkForensicsToolTests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
